@@ -12,3 +12,5 @@ Running commands (QSH, CL, etc)
 
 https://github.com/richardschoen/ILEusion/wiki/ILEusion-installation
 
+**ILEusion Documentation**
+https://github.com/richardschoen/ILEusion/wiki/ILEusion-API-Documentation
