@@ -16,7 +16,7 @@ https://github.com/richardschoen/ILEusion/wiki/ILEusion-installation
 
 https://github.com/richardschoen/ILEusion/wiki/ILEusion-API-Documentation
 
-**Installing Pre-built ILEusion Convenience Packaged as ILEaccess (ILEastic, ILEusion and noxDB pre-built in 1 library)
+**Installing Pre-built ILEusion Convenience Packaged as ILEaccess (ILEastic, ILEusion and noxDB pre-built in 1 library)**
 
 https://github.com/richardschoen/ILEaccess
 
