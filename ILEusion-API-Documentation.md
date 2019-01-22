@@ -56,7 +56,7 @@ APIs available:
 The body must be an array of objects, where the object is what matches the API you want to call (see the available API documentation) - but must also contain an action attribute which is the API it’s going to use.
 
 Example input
-'
+```
 [  
    {  
       "action": "/dq/send",
@@ -69,8 +69,10 @@ Example input
       "command": "addliliohls"
    }
 ]
-Example response
+```
 
+Example response
+```
 [  
    {  
       "success": true
@@ -80,7 +82,10 @@ Example response
       "message": "Error during execution of command."
    }
 ]
-/sql
+```
+
+**/sql**
+
 /sql allows you to run select statements.
 
 The request body has 1 required and 2 optional attributes:
@@ -92,8 +97,9 @@ mode - optional number:
 2 - execute a statement with no result set returned
 3 - insert into a table. query attribute to be used for table name and parameters to be used as a keyed list for the columns (column: value)
 4 - update a row in a table. query attribute to be used for table name, parameters to be used as a keyed list for the columns (column: value) to be updated. A third where attribute to specify the where clause.
-Example input
 
+Example input
+```
 {
   "query": "select * from product where MANUID = 'SAMSUNG'"
 }
@@ -111,7 +117,10 @@ Example input
   },
   "where": "prodno = 120"
 }
-/call
+```
+
+**/call**
+
 /call allows you to call an ILE application or service program function. The result is an array of values which is the values passed by reference from the application. Currently only program calls are supported.
 
 Request body
@@ -139,7 +148,7 @@ Acceptable types: int, uns, float, char, bool, ind, packed, zoned, struct
 Service program functions can be called, but you can only pass parameters in and out. The return value is not being handled yet (23). You can also only call each service program once per transaction (24).
 
 Example request
-
+```
 Dcl-Pi FAK100;
   pText Char(20);
   pNum1 Int(10);
@@ -173,8 +182,10 @@ End-Pi;
 		}
 	]
 }
-Example request (array)
+```
 
+Example request (array)
+```
 Dcl-Pi FAK101;
   pText Char(20);
   pNums Int(10) Dim(3);
@@ -200,8 +211,9 @@ End-Pi;
 		}
 	]
 }
+```
 Example request (struct)
-
+```
 Dcl-Ds DSTest Qualified Template;
   Name Char(20);
   Age  Int(3);
@@ -238,7 +250,9 @@ End-Pi;
             }
         ]
 }
-/dq/send
+```
+
+**/dq/send**
 /dq/send can be used to push items into a data queue.
 
 Request body
@@ -248,18 +262,21 @@ object - string, name of program
 data - any, data to be pushed
 key - string, key of the item to be pushed (optional)
 Example request
-
+```
 {
 	"library": "BARRY",
 	"object": "TESTDQ",
 	"data": "Hello world!"
 }
+```
 Example response
-
+```
 {
   "success": true
 }
-/dq/pop
+```
+
+**/dq/pop**
 /dq/pop can be used to pop an item from a data queue.
 
 Request body
@@ -270,47 +287,56 @@ waittime - number, 0 by default (optional)
 key - string/number, key of the item to be popped (optional)
 keyorder - key comparison, EQ by default (optional)
 Example request
-
+```
 {
 	"library": "BARRY",
 	"object": "TESTDQ"
 }
+```
 Example response
-
+```
 {
   "success": true,
   "data": "Hello world!"
 }
-/cl
+```
+
+**/cl**
 /cl can be used to run a CL command in the same job as the ILEusion server.
 
 Request body
 
 command - the command contents.
 Example request
-
+```
 {
   "command": "ADDLIBLE SYSTOOLS"
 }
+```
 Example response
-
+```
 {
   "success": true
 }
-/qsh
+```
+
+**/qsh**
+
 /qsh can be used to run a QShell command in the same job as the ILEusion server.
 
 Request body
 
 command - the command contents.
 Example request
-
+```
 {
   "command": "mkdir xxx"
 }
+```
 Example response
-
+```
 {
   "success": true,
   "returned": 0
 }
+```
