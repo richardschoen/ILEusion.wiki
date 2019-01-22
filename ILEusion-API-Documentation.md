@@ -4,13 +4,13 @@
 
 All APIs are enabled when the ILEusion server is started. You can start the server (or multiple servers) using the STRILESRV command after installation. The command also has optional parameters.
 
-ADDLIBLE ILEASTIC
+`ADDLIBLE ILEASTIC`
 
-ADDLIBLE NOXDB
+`ADDLIBLE NOXDB`
 
-ADDLIBLE ILEUSION
+`ADDLIBLE ILEUSION`
 
-STRILESRV
+`STRILESRV`
 
 **API authorization**
 
@@ -33,22 +33,30 @@ You are also able to call ILEusion APIs through a Db2 stored procedure. For exam
 All APIs accept and respond with JSON. All APIs will return an object with success: false if it fails, along with message. Not all APIs return with success: true.
 
 APIs available:
-`
+```
 /transaction
+
 /sql
+
 /call
+
 /dq/send
+
 /dq/pop
+
 /cl
+
 /qsh
+
 /transaction
+
 /transaction allows ILEusion to process multiple transaction in one request. Meaning you could call a program, insert into a data queue and call a CL command in a single API call.
-`
+```
 
 The body must be an array of objects, where the object is what matches the API you want to call (see the available API documentation) - but must also contain an action attribute which is the API it’s going to use.
 
 Example input
-
+'
 [  
    {  
       "action": "/dq/send",
