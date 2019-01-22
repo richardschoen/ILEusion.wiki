@@ -18,6 +18,8 @@ https://github.com/sitemule/ILEastic
 https://github.com/sitemule/noxDB
 
 Then, follow these steps from a pase shell (over SSH, for example):</br>
-`git clone https://github.com/richardschoen/ILEusion.git` </br>
-`cd noxDB` </br>
-`gmake` </br>`
+`git clone https://github.com/richardschoen/ILEusion.git` 
+
+`cd noxDB` 
+
+`gmake` 
